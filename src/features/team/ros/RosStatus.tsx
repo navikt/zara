@@ -14,7 +14,7 @@ export async function RosStatus(): Promise<ReactElement> {
     if (result.rowCount === 0) {
         return (
             <div className="relative">
-                <Detail className="absolute -bottom-6 right-2">Sist exportert: Aldri</Detail>
+                <Detail className="absolute -bottom-6 right-2">Sist importert: Aldri</Detail>
                 <RosAction />
             </div>
         )
@@ -24,7 +24,7 @@ export async function RosStatus(): Promise<ReactElement> {
     return (
         <div className="relative flex gap-2">
             <AutoUpdatingDistance
-                prefix="Sist eksportert: "
+                prefix="Sist importert: "
                 time={ros.last_updated}
                 className="absolute -bottom-6 right-2 text-nowrap"
             />

@@ -8,7 +8,7 @@ export async function GET(): Promise<NextResponse> {
 
     const result = await getTryggnokRosResult()
     if (result == null) {
-        return NextResponse.json({ error: 'Ingen ROS-data er eksportert enda.' }, { status: 404 })
+        return NextResponse.json({ error: 'Ingen ROS-data er importert enda.' }, { status: 404 })
     }
 
     return NextResponse.json(result)

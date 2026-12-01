@@ -60,7 +60,7 @@ export async function RosOversikt(): Promise<ReactElement> {
     const result = await getTryggnokRosResult()
 
     if (result == null) {
-        return <BodyShort>Ingen ROS-data er eksportert enda. Kjør en ROS-eksport for å hente data.</BodyShort>
+        return <BodyShort>Ingen ROS-data er importert enda. Kjør en ROS-import for å hente data.</BodyShort>
     }
 
     return (
