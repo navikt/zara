@@ -16,6 +16,7 @@ import { format } from 'date-fns'
 import { nb } from 'date-fns/locale'
 import React, { ReactElement } from 'react'
 
+import { filterRos, sortRos, type RosSort } from '#features/team/ros/ros-sorting'
 import { validateUserSession } from '#services/auth/auth'
 import type { RiskNode, RiskTags, RosNode, TiltakStatus } from '#services/ros/tryggnok-mapper'
 import { getTryggnokRosResult } from '#services/ros/tryggnok-service'
@@ -54,7 +55,7 @@ function TiltakStatusTag({ status }: { status: TiltakStatus }): ReactElement {
     )
 }
 
-export async function RosOversikt(): Promise<ReactElement> {
+export async function RosOversikt({ sort, search }: { sort: RosSort; search: string }): Promise<ReactElement> {
     await validateUserSession('TEAM_MEMBER')
 
     const result = await getTryggnokRosResult()
@@ -63,9 +64,15 @@ export async function RosOversikt(): Promise<ReactElement> {
         return <BodyShort>Ingen ROS-data er importert enda. Kjør en ROS-import for å hente data.</BodyShort>
     }
 
+    const visible = sortRos(filterRos(result, search), sort)
+
+    if (visible.length === 0) {
+        return <BodyShort className="mt-8">Ingen ROS-analyser matcher søket</BodyShort>
+    }
+
     return (
         <div className="flex flex-col gap-4 mt-8">
-            {result.map((ros) => (
+            {visible.map((ros) => (
                 <RosAssessment key={ros.assessmentId} ros={ros} />
             ))}
         </div>
