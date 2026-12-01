@@ -1637,58 +1637,58 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@valkey/valkey-glide-darwin-arm64@npm:2.5.3":
-  version: 2.5.3
-  resolution: "@valkey/valkey-glide-darwin-arm64@npm:2.5.3"
+"@valkey/valkey-glide-darwin-arm64@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@valkey/valkey-glide-darwin-arm64@npm:2.6.0"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@valkey/valkey-glide-darwin-x64@npm:2.5.3":
-  version: 2.5.3
-  resolution: "@valkey/valkey-glide-darwin-x64@npm:2.5.3"
+"@valkey/valkey-glide-darwin-x64@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@valkey/valkey-glide-darwin-x64@npm:2.6.0"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@valkey/valkey-glide-linux-arm64-gnu@npm:2.5.3":
-  version: 2.5.3
-  resolution: "@valkey/valkey-glide-linux-arm64-gnu@npm:2.5.3"
+"@valkey/valkey-glide-linux-arm64-gnu@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@valkey/valkey-glide-linux-arm64-gnu@npm:2.6.0"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@valkey/valkey-glide-linux-arm64-musl@npm:2.5.3":
-  version: 2.5.3
-  resolution: "@valkey/valkey-glide-linux-arm64-musl@npm:2.5.3"
+"@valkey/valkey-glide-linux-arm64-musl@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@valkey/valkey-glide-linux-arm64-musl@npm:2.6.0"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@valkey/valkey-glide-linux-x64-gnu@npm:2.5.3":
-  version: 2.5.3
-  resolution: "@valkey/valkey-glide-linux-x64-gnu@npm:2.5.3"
+"@valkey/valkey-glide-linux-x64-gnu@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@valkey/valkey-glide-linux-x64-gnu@npm:2.6.0"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@valkey/valkey-glide-linux-x64-musl@npm:2.5.3":
-  version: 2.5.3
-  resolution: "@valkey/valkey-glide-linux-x64-musl@npm:2.5.3"
+"@valkey/valkey-glide-linux-x64-musl@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@valkey/valkey-glide-linux-x64-musl@npm:2.6.0"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@valkey/valkey-glide@npm:^2.5.3":
-  version: 2.5.3
-  resolution: "@valkey/valkey-glide@npm:2.5.3"
+"@valkey/valkey-glide@npm:^2.6.0":
+  version: 2.6.0
+  resolution: "@valkey/valkey-glide@npm:2.6.0"
   dependencies:
-    "@valkey/valkey-glide-darwin-arm64": "npm:2.5.3"
-    "@valkey/valkey-glide-darwin-x64": "npm:2.5.3"
-    "@valkey/valkey-glide-linux-arm64-gnu": "npm:2.5.3"
-    "@valkey/valkey-glide-linux-arm64-musl": "npm:2.5.3"
-    "@valkey/valkey-glide-linux-x64-gnu": "npm:2.5.3"
-    "@valkey/valkey-glide-linux-x64-musl": "npm:2.5.3"
+    "@valkey/valkey-glide-darwin-arm64": "npm:2.6.0"
+    "@valkey/valkey-glide-darwin-x64": "npm:2.6.0"
+    "@valkey/valkey-glide-linux-arm64-gnu": "npm:2.6.0"
+    "@valkey/valkey-glide-linux-arm64-musl": "npm:2.6.0"
+    "@valkey/valkey-glide-linux-x64-gnu": "npm:2.6.0"
+    "@valkey/valkey-glide-linux-x64-musl": "npm:2.6.0"
     long: "npm:5"
     protobufjs: "npm:^7.6.3"
   dependenciesMeta:
@@ -1704,7 +1704,7 @@ __metadata:
       optional: true
     "@valkey/valkey-glide-linux-x64-musl":
       optional: true
-  checksum: 10c0/e2d0e165f7c0d7b6d1f362c7b41fb20afb85b53fe92f43e853bb241e5c585c40105d7776932cd803849a264ef55c8ddcd66d3711dc5998591339cecdcc488e6b
+  checksum: 10c0/7113c532b436683e7038669cf7047a7e5c0ffbb72a45af90a444d2ccec659fcc4b2a011fc6defa5ea4859cc85d1e081984b345a09bff63197ec34f96a606c211
   languageName: node
   linkType: hard
 
@@ -4677,7 +4677,7 @@ __metadata:
     "@types/pg": "npm:^8.23.1"
     "@types/react": "npm:19.3.0"
     "@types/react-dom": "npm:19.3.0"
-    "@valkey/valkey-glide": "npm:^2.5.3"
+    "@valkey/valkey-glide": "npm:^2.6.0"
     clsx: "npm:^2.1.1"
     croner: "npm:^10.0.1"
     date-fns: "npm:^4.4.0"
