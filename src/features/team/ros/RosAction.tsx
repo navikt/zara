@@ -18,7 +18,7 @@ export function RosAction(): ReactElement {
                 })
             }}
         >
-            Kjør ROS eksport
+            Kjør ROS import
         </Button>
     )
 }
