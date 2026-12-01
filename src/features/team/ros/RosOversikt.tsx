@@ -60,7 +60,7 @@ export async function RosOversikt({ sort, search }: { sort: RosSort; search: str
 
     const result = await getTryggnokRosResult()
 
-    if (result == null) {
+    if (result == null || result.length === 0) {
         return <BodyShort>Ingen ROS-data er importert enda. Kjør en ROS-import for å hente data.</BodyShort>
     }
 
