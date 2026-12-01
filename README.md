@@ -1,6 +1,6 @@
 # zara
 
-Internal tool for team TSM at Nav. It collects syk-inn feedback, produksjonsvakt tools and team
+Internal tool for team Symfoni at Nav. It collects syk-inn feedback, produksjonsvakt tools and team
 utilities such as office days and quizzes in one place.
 
 Production runs at <https://zara.ansatt.nav.no> and development at <https://zara.ansatt.dev.nav.no>.
@@ -52,14 +52,6 @@ GitHub Actions deploys `main` to dev and prod on Nais. Branches named `dev/*` de
 - [Next.js](https://nextjs.org) and [Aksel](https://aksel.nav.no)
 - [PostgreSQL](https://www.postgresql.org) and [Valkey](https://valkey.io)
 - [Nais](https://nais.io)
-
-## Authors
-
-Team TSM. See also the [contributors](https://github.com/navikt/zara/graphs/contributors).
-
-## License
-
-MIT, see [LICENSE.md](LICENSE.md).
 
 ## Contact
 
