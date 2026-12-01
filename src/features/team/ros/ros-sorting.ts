@@ -32,12 +32,11 @@ function compareDates(a: string | null, b: string | null, direction: 'asc' | 'de
     return direction === 'asc' ? diff : -diff
 }
 
-function highestRiskScore(ros: RosNode): number | null {
-    let highest: number | null = null
+function highestRiskScore(ros: RosNode): number {
+    let highest = 0
     for (const risk of ros.risks) {
         if (risk.tags.ikkeRelevant || risk.sannsynlighet == null || risk.konsekvens == null) continue
-        const score = risk.sannsynlighet.level * risk.konsekvens.level
-        if (highest == null || score > highest) highest = score
+        highest = Math.max(highest, risk.sannsynlighet.level * risk.konsekvens.level)
     }
     return highest
 }
@@ -56,14 +55,8 @@ function compareRos(a: RosNode, b: RosNode, sort: RosSort): number {
             return String(a.title).localeCompare(String(b.title), 'nb')
         case 'antallRisikoer':
             return b.risks.length - a.risks.length
-        case 'hoyesteRisiko': {
-            const scoreA = highestRiskScore(a)
-            const scoreB = highestRiskScore(b)
-            if (scoreA == null && scoreB == null) return 0
-            if (scoreA == null) return 1
-            if (scoreB == null) return -1
-            return scoreB - scoreA
-        }
+        case 'hoyesteRisiko':
+            return highestRiskScore(b) - highestRiskScore(a)
     }
 }
 

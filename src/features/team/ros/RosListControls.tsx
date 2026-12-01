@@ -4,7 +4,7 @@ import { Search, Select } from '@navikt/ds-react'
 import { debounce, useQueryState } from 'nuqs'
 import React, { ReactElement } from 'react'
 
-import { ROS_SORT_OPTIONS, rosSearchParser, rosSortParser, type RosSort } from './ros-sorting'
+import { ROS_SORT_OPTIONS, rosSearchParser, rosSortParser, type RosSort } from '#features/team/ros/ros-sorting'
 
 export function RosListControls(): ReactElement {
     const [search, setSearch] = useQueryState('search', rosSearchParser)
@@ -18,8 +18,9 @@ export function RosListControls(): ReactElement {
                     variant="simple"
                     size="small"
                     value={search}
-                    onChange={(value) => setSearch(value, { limitUrlUpdates: debounce(300) })}
-                    onClear={() => setSearch('')}
+                    onChange={(value) =>
+                        setSearch(value, { limitUrlUpdates: value === '' ? undefined : debounce(300) })
+                    }
                 />
             </div>
             <Select label="Sorter etter" size="small" value={sort} onChange={(e) => setSort(e.target.value as RosSort)}>

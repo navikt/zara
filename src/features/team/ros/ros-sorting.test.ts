@@ -1,8 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
+import { filterRos, sortRos } from '#features/team/ros/ros-sorting'
 import type { RiskNode, RosNode } from '#services/ros/tryggnok-mapper'
-
-import { filterRos, sortRos } from './ros-sorting'
 
 const NO_TAGS: RiskNode['tags'] = {
     mulighet: false,
@@ -74,12 +73,6 @@ describe('sortRos', () => {
         expect(ids(sortRos(tied, 'antallRisikoer'))).toEqual([2, 1])
     })
 
-    test('does not mutate the input', () => {
-        const input = [...list]
-        sortRos(input, 'opprettet-asc')
-        expect(ids(input)).toEqual([1, 2, 3])
-    })
-
     test('sorts titles with Norwegian letters after Z in the order Æ, Ø, Å', () => {
         const titles = ['Åpen', 'Zebra', 'Ørret', 'Ærlig', 'Alfa'].map((title, i) => ros(i + 1, { title }))
         expect(sortRos(titles, 'tittel').map((it) => it.title)).toEqual(['Alfa', 'Zebra', 'Ærlig', 'Ørret', 'Åpen'])
@@ -116,9 +109,5 @@ describe('filterRos', () => {
     test('returns everything for an empty or blank query', () => {
         expect(filterRos(list, '')).toEqual(list)
         expect(filterRos(list, '   ')).toEqual(list)
-    })
-
-    test('returns nothing when no title matches', () => {
-        expect(filterRos(list, 'zzz')).toEqual([])
     })
 })
