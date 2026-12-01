@@ -6,6 +6,12 @@ import {
     XMarkOctagonIcon,
 } from '@navikt/aksel-icons'
 import { BodyShort, Detail, Heading, Tag, type TagProps } from '@navikt/ds-react'
+import {
+    ExpansionCard,
+    ExpansionCardContent,
+    ExpansionCardHeader,
+    ExpansionCardTitle,
+} from '@navikt/ds-react/ExpansionCard'
 import { format } from 'date-fns'
 import { nb } from 'date-fns/locale'
 import React, { ReactElement } from 'react'
@@ -58,7 +64,7 @@ export async function RosOversikt(): Promise<ReactElement> {
     }
 
     return (
-        <div className="flex flex-col gap-10 mt-8">
+        <div className="flex flex-col gap-4 mt-8">
             {result.map((ros) => (
                 <RosAssessment key={ros.assessmentId} ros={ros} />
             ))}
@@ -67,31 +73,33 @@ export async function RosOversikt(): Promise<ReactElement> {
 }
 
 function RosAssessment({ ros }: { ros: RosNode }): ReactElement {
+    const titleId = `ros-${ros.assessmentId}-title`
+
     return (
-        <section className="border border-ax-border-neutral-subtle bg-ax-bg-raised rounded-lg overflow-hidden">
-            <div className="border-b border-ax-border-neutral-subtle bg-ax-bg-sunken px-5 py-4">
+        <ExpansionCard size="small" aria-labelledby={titleId} className="overflow-hidden">
+            <ExpansionCardHeader>
                 <Detail uppercase>ROS-analyse #{ros.assessmentId}</Detail>
-                <Heading level="2" size="medium">
+                <ExpansionCardTitle as="h2" size="medium" id={titleId} className="mt-0">
                     {String(ros.title)}
-                </Heading>
-                {(ros.opprettet || ros.sistEndret) && (
-                    <Detail className="text-ax-text-neutral-subtle mt-1">
-                        {ros.opprettet && <>Opprettet {formatDate(ros.opprettet)}</>}
-                        {ros.opprettet && ros.sistEndret && ' · '}
-                        {ros.sistEndret && <>Sist endret {formatDate(ros.sistEndret)}</>}
-                    </Detail>
+                </ExpansionCardTitle>
+                <Detail className="text-ax-text-neutral-subtle mt-1">
+                    {ros.risks.length === 1 ? '1 risiko' : `${ros.risks.length} risikoer`}
+                    {ros.opprettet && <> · Opprettet {formatDate(ros.opprettet)}</>}
+                    {ros.sistEndret && <> · Sist endret {formatDate(ros.sistEndret)}</>}
+                </Detail>
+            </ExpansionCardHeader>
+            <ExpansionCardContent className="p-0">
+                {ros.risks.length === 0 ? (
+                    <BodyShort className="italic px-5 py-4">Ingen risikoer</BodyShort>
+                ) : (
+                    <div className="flex flex-col divide-y divide-ax-border-neutral-subtle">
+                        {ros.risks.map((risk) => (
+                            <Risk key={risk.id} risk={risk} />
+                        ))}
+                    </div>
                 )}
-            </div>
-            {ros.risks.length === 0 ? (
-                <BodyShort className="italic px-5 py-4">Ingen risikoer</BodyShort>
-            ) : (
-                <div className="flex flex-col divide-y divide-ax-border-neutral-subtle">
-                    {ros.risks.map((risk) => (
-                        <Risk key={risk.id} risk={risk} />
-                    ))}
-                </div>
-            )}
-        </section>
+            </ExpansionCardContent>
+        </ExpansionCard>
     )
 }
 
