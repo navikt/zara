@@ -37,17 +37,18 @@ export function RosFilterResults({
     const matches = (item: { title: string; hasViktigFunn: boolean }): boolean =>
         matchesRosSearch(item.title, search) && (!viktigFunnOnly || item.hasViktigFunn)
 
-    if (!items.some(matches)) {
-        return <BodyShort className="mt-8">Ingen ROS-analyser matcher filtrene</BodyShort>
-    }
+    const anyMatch = items.some(matches)
 
     return (
-        <div className="flex flex-col gap-4 mt-8">
-            {items.map((item) => (
-                <div key={item.key} hidden={!matches(item)}>
-                    {item.card}
-                </div>
-            ))}
-        </div>
+        <>
+            {!anyMatch && <BodyShort className="mt-8">Ingen ROS-analyser matcher filtrene</BodyShort>}
+            <div className="flex flex-col gap-4 mt-8" hidden={!anyMatch}>
+                {items.map((item) => (
+                    <div key={item.key} hidden={!matches(item)}>
+                        {item.card}
+                    </div>
+                ))}
+            </div>
+        </>
     )
 }
