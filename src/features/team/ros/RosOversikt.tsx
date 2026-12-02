@@ -6,16 +6,13 @@ import {
     XMarkOctagonIcon,
 } from '@navikt/aksel-icons'
 import { BodyShort, Detail, Heading, Tag, type TagProps } from '@navikt/ds-react'
-import {
-    ExpansionCard,
-    ExpansionCardContent,
-    ExpansionCardHeader,
-    ExpansionCardTitle,
-} from '@navikt/ds-react/ExpansionCard'
+import { ExpansionCardHeader, ExpansionCardTitle } from '@navikt/ds-react/ExpansionCard'
 import { format } from 'date-fns'
 import { nb } from 'date-fns/locale'
 import React, { ReactElement } from 'react'
 
+import { riskSearchText, sortRos, type RosSort } from '#features/team/ros/ros-sorting'
+import { RosFilterResults } from '#features/team/ros/RosFilter'
 import { validateUserSession } from '#services/auth/auth'
 import type { RiskNode, RiskTags, RosNode, TiltakStatus } from '#services/ros/tryggnok-mapper'
 import { getTryggnokRosResult } from '#services/ros/tryggnok-service'
@@ -54,52 +51,47 @@ function TiltakStatusTag({ status }: { status: TiltakStatus }): ReactElement {
     )
 }
 
-export async function RosOversikt(): Promise<ReactElement> {
+export async function RosOversikt({ sort }: { sort: RosSort }): Promise<ReactElement> {
     await validateUserSession('TEAM_MEMBER')
 
     const result = await getTryggnokRosResult()
 
-    if (result == null) {
+    if (result == null || result.length === 0) {
         return <BodyShort>Ingen ROS-data er importert enda. Kjør en ROS-import for å hente data.</BodyShort>
     }
 
+    const sorted = sortRos(result, sort)
+
     return (
-        <div className="flex flex-col gap-4 mt-8">
-            {result.map((ros) => (
-                <RosAssessment key={ros.assessmentId} ros={ros} />
-            ))}
-        </div>
+        <RosFilterResults
+            items={sorted.map((ros) => ({
+                key: ros.assessmentId,
+                title: String(ros.title),
+                hasViktigFunn: ros.risks.some((risk) => risk.tags.viktigFunn),
+                header: <RosAssessmentHeader ros={ros} />,
+                risks: ros.risks.map((risk) => ({
+                    key: risk.id,
+                    searchText: riskSearchText(risk),
+                    node: <Risk risk={risk} />,
+                })),
+            }))}
+        />
     )
 }
 
-function RosAssessment({ ros }: { ros: RosNode }): ReactElement {
-    const titleId = `ros-${ros.assessmentId}-title`
-
+function RosAssessmentHeader({ ros }: { ros: RosNode }): ReactElement {
     return (
-        <ExpansionCard size="small" aria-labelledby={titleId} className="overflow-hidden">
-            <ExpansionCardHeader>
-                <Detail uppercase>ROS-analyse #{ros.assessmentId}</Detail>
-                <ExpansionCardTitle as="h2" size="medium" id={titleId} className="mt-0">
-                    {String(ros.title)}
-                </ExpansionCardTitle>
-                <Detail className="text-ax-text-neutral-subtle mt-1">
-                    {ros.risks.length === 1 ? '1 risiko' : `${ros.risks.length} risikoer`}
-                    {ros.opprettet && <> · Opprettet {formatDate(ros.opprettet)}</>}
-                    {ros.sistEndret && <> · Sist endret {formatDate(ros.sistEndret)}</>}
-                </Detail>
-            </ExpansionCardHeader>
-            <ExpansionCardContent className="p-0">
-                {ros.risks.length === 0 ? (
-                    <BodyShort className="italic px-5 py-4">Ingen risikoer</BodyShort>
-                ) : (
-                    <div className="flex flex-col divide-y divide-ax-border-neutral-subtle">
-                        {ros.risks.map((risk) => (
-                            <Risk key={risk.id} risk={risk} />
-                        ))}
-                    </div>
-                )}
-            </ExpansionCardContent>
-        </ExpansionCard>
+        <ExpansionCardHeader>
+            <Detail uppercase>ROS-analyse #{ros.assessmentId}</Detail>
+            <ExpansionCardTitle as="h2" size="medium" className="mt-0">
+                {String(ros.title)}
+            </ExpansionCardTitle>
+            <Detail className="text-ax-text-neutral-subtle mt-1">
+                {ros.risks.length === 1 ? '1 risiko' : `${ros.risks.length} risikoer`}
+                {ros.opprettet && <> · Opprettet {formatDate(ros.opprettet)}</>}
+                {ros.sistEndret && <> · Sist endret {formatDate(ros.sistEndret)}</>}
+            </Detail>
+        </ExpansionCardHeader>
     )
 }
 
