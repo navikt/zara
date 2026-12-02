@@ -9,13 +9,13 @@ import type { RosSearchResult } from '#features/team/ros/ros-sorting'
 export type RosCardRisk = { key: string; searchText: string; node: ReactNode }
 
 export function RosCard({
-    titleId,
+    title,
     header,
     risks,
     search,
     result,
 }: {
-    titleId: string
+    title: string
     header: ReactNode
     risks: RosCardRisk[]
     search: string
@@ -30,24 +30,14 @@ export function RosCard({
     }
 
     return (
-        <ExpansionCard
-            size="small"
-            aria-labelledby={titleId}
-            className="overflow-hidden"
-            open={open}
-            onToggle={setOpen}
-        >
+        <ExpansionCard size="small" aria-label={title} className="overflow-hidden" open={open} onToggle={setOpen}>
             {header}
             <ExpansionCardContent className="p-0">
                 {risks.length === 0 ? (
                     <BodyShort className="italic px-5 py-4">Ingen risikoer</BodyShort>
                 ) : (
-                    <div className="flex flex-col *:border-ax-border-neutral-subtle [&>:not([hidden])~:not([hidden])]:border-t">
-                        {risks.map((risk, i) => (
-                            <div key={risk.key} hidden={!result.visibleRisks[i]}>
-                                {risk.node}
-                            </div>
-                        ))}
+                    <div className="flex flex-col divide-y divide-ax-border-neutral-subtle">
+                        {risks.map((risk, i) => result.visibleRisks[i] && <div key={risk.key}>{risk.node}</div>)}
                     </div>
                 )}
             </ExpansionCardContent>

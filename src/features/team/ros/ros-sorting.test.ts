@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { matchesRosSearch, riskSearchText, searchRos, sortRos } from '#features/team/ros/ros-sorting'
+import { riskSearchText, searchRos, sortRos } from '#features/team/ros/ros-sorting'
 import type { RiskNode, RosNode } from '#services/ros/tryggnok-mapper'
 
 const NO_TAGS: RiskNode['tags'] = {
@@ -172,17 +172,5 @@ describe('searchRos', () => {
             matchedOnlyViaRisks: false,
             visibleRisks: [false, false],
         })
-    })
-})
-
-describe('matchesRosSearch', () => {
-    test('matches case-insensitively on a trimmed substring', () => {
-        expect(matchesRosSearch('Sykmelding Frontend', '  FRONT ')).toBe(true)
-        expect(matchesRosSearch('Backend', 'front')).toBe(false)
-    })
-
-    test('matches everything for an empty or blank search', () => {
-        expect(matchesRosSearch('Backend', '')).toBe(true)
-        expect(matchesRosSearch('Backend', '   ')).toBe(true)
     })
 })

@@ -62,7 +62,7 @@ export function sortRos(list: RosNode[], sort: RosSort): RosNode[] {
         .map((ros) => ({ ...ros, risks: [...ros.risks].sort((a, b) => riskScore(b) - riskScore(a)) }))
 }
 
-export function matchesRosSearch(title: string, search: string): boolean {
+function matchesRosSearch(title: string, search: string): boolean {
     return title.toLowerCase().includes(search.trim().toLowerCase())
 }
 

@@ -36,7 +36,6 @@ export function RosFilterResults({
         key: number
         title: string
         hasViktigFunn: boolean
-        titleId: string
         header: ReactNode
         risks: RosCardRisk[]
     }[]
@@ -60,7 +59,7 @@ export function RosFilterResults({
                 {entries.map(({ item, result, visible }) => (
                     <div key={item.key} hidden={!visible}>
                         <RosCard
-                            titleId={item.titleId}
+                            title={item.title}
                             header={item.header}
                             risks={item.risks}
                             search={search}

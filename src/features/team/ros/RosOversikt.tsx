@@ -64,30 +64,26 @@ export async function RosOversikt({ sort }: { sort: RosSort }): Promise<ReactEle
 
     return (
         <RosFilterResults
-            items={sorted.map((ros) => {
-                const titleId = `ros-${ros.assessmentId}-title`
-                return {
-                    key: ros.assessmentId,
-                    title: String(ros.title),
-                    hasViktigFunn: ros.risks.some((risk) => risk.tags.viktigFunn),
-                    titleId,
-                    header: <RosAssessmentHeader ros={ros} titleId={titleId} />,
-                    risks: ros.risks.map((risk) => ({
-                        key: risk.id,
-                        searchText: riskSearchText(risk),
-                        node: <Risk risk={risk} />,
-                    })),
-                }
-            })}
+            items={sorted.map((ros) => ({
+                key: ros.assessmentId,
+                title: String(ros.title),
+                hasViktigFunn: ros.risks.some((risk) => risk.tags.viktigFunn),
+                header: <RosAssessmentHeader ros={ros} />,
+                risks: ros.risks.map((risk) => ({
+                    key: risk.id,
+                    searchText: riskSearchText(risk),
+                    node: <Risk risk={risk} />,
+                })),
+            }))}
         />
     )
 }
 
-function RosAssessmentHeader({ ros, titleId }: { ros: RosNode; titleId: string }): ReactElement {
+function RosAssessmentHeader({ ros }: { ros: RosNode }): ReactElement {
     return (
         <ExpansionCardHeader>
             <Detail uppercase>ROS-analyse #{ros.assessmentId}</Detail>
-            <ExpansionCardTitle as="h2" size="medium" id={titleId} className="mt-0">
+            <ExpansionCardTitle as="h2" size="medium" className="mt-0">
                 {String(ros.title)}
             </ExpansionCardTitle>
             <Detail className="text-ax-text-neutral-subtle mt-1">
