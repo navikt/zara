@@ -21,7 +21,7 @@ export function RosCard({
     search: string
     result: RosSearchResult
 }): ReactElement {
-    const [open, setOpen] = useState(false)
+    const [open, setOpen] = useState(result.matchedOnlyViaRisks)
     const [previousSearch, setPreviousSearch] = useState(search.trim())
 
     if (search.trim() !== previousSearch) {
