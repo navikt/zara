@@ -157,7 +157,7 @@ describe('searchRos', () => {
         })
     })
 
-    test('shows only matching risks when just risks match, including tiltak and kommentar text', () => {
+    test('shows only matching risks when the title does not match, including tiltak and kommentar text', () => {
         expect(searchRos('KRYPTERING', 'Backend', riskTexts)).toEqual({
             visible: true,
             matchedOnlyViaRisks: true,
