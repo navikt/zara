@@ -57,9 +57,9 @@ function compareRos(a: RosNode, b: RosNode, sort: RosSort): number {
 }
 
 export function sortRos(list: RosNode[], sort: RosSort): RosNode[] {
-    const sorted = [...list].sort((a, b) => compareRos(a, b, sort) || compareRos(a, b, DEFAULT_SORT))
-    if (sort !== 'hoyesteRisiko') return sorted
-    return sorted.map((ros) => ({ ...ros, risks: [...ros.risks].sort((a, b) => riskScore(b) - riskScore(a)) }))
+    return [...list]
+        .sort((a, b) => compareRos(a, b, sort) || compareRos(a, b, DEFAULT_SORT))
+        .map((ros) => ({ ...ros, risks: [...ros.risks].sort((a, b) => riskScore(b) - riskScore(a)) }))
 }
 
 export function matchesRosSearch(title: string, search: string): boolean {

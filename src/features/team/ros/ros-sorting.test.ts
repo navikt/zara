@@ -94,7 +94,7 @@ describe('sortRos', () => {
         expect(ids(sortRos(byRisk, 'hoyesteRisiko'))).toEqual([4, 2, 1, 3, 5])
     })
 
-    test('orders risks by score within each analysis when sorting by highest risk', () => {
+    test('orders risks by score within each analysis', () => {
         const input = [
             ros(1, {
                 risks: [
@@ -107,7 +107,7 @@ describe('sortRos', () => {
                 ],
             }),
         ]
-        const [sorted] = sortRos(input, 'hoyesteRisiko')
+        const [sorted] = sortRos(input, 'opprettet-desc')
         expect(sorted.risks.map((it) => it.id)).toEqual([
             'high',
             'tie-first',
@@ -117,18 +117,6 @@ describe('sortRos', () => {
             'unscored',
         ])
         expect(input[0].risks.map((it) => it.id)[0]).toBe('ikke-relevant')
-    })
-
-    test('leaves risk order unchanged for other sorts', () => {
-        const input = [
-            ros(1, {
-                risks: [
-                    { ...risk(1, 1), id: 'low' },
-                    { ...risk(5, 5), id: 'high' },
-                ],
-            }),
-        ]
-        expect(sortRos(input, 'opprettet-desc')[0].risks.map((it) => it.id)).toEqual(['low', 'high'])
     })
 })
 
