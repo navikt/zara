@@ -21,11 +21,6 @@ export function RosListControls(): ReactElement {
                 size="small"
                 className="w-64"
                 value={sort}
-                description={
-                    sort === 'hoyesteRisiko'
-                        ? 'Sortert etter verste risiko i analysen (sannsynlighet × konsekvens). Risikoer merket «Ikke relevant» telles ikke.'
-                        : undefined
-                }
                 onChange={(e) => setSort(e.target.value as RosSort)}
             >
                 {ROS_SORT_OPTIONS.map((option) => (

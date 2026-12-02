@@ -9,7 +9,7 @@ export const ROS_SORT_OPTIONS = [
     { value: 'sistEndret-asc', label: 'Sist endret, eldst først' },
     { value: 'tittel', label: 'Tittel (A–Å)' },
     { value: 'antallRisikoer', label: 'Flest risikoer først' },
-    { value: 'hoyesteRisiko', label: 'Høyeste risiko først' },
+    { value: 'hoyesteRisiko', label: 'Høyeste risiko først (S×K)' },
 ] as const
 
 export type RosSort = (typeof ROS_SORT_OPTIONS)[number]['value']
