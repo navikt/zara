@@ -19,6 +19,7 @@ export function RosListControls(): ReactElement {
             <Select
                 label="Sorter etter"
                 size="small"
+                className="w-64"
                 value={sort}
                 description={
                     sort === 'hoyesteRisiko'
