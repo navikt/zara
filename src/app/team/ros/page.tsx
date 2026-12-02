@@ -5,8 +5,6 @@ import React, { ReactElement, Suspense } from 'react'
 import { CringeCatIcon } from '#components/FakeIcons'
 import PageHeader from '#components/page/PageHeader'
 import { rosSortParser } from '#features/team/ros/ros-sorting'
-import { RosFilterProvider } from '#features/team/ros/RosFilter'
-import { RosListControls } from '#features/team/ros/RosListControls'
 import { RosOversikt } from '#features/team/ros/RosOversikt'
 import { RosOversiktSkeleton } from '#features/team/ros/RosOversiktSkeleton'
 import { RosStatus } from '#features/team/ros/RosStatus'
@@ -24,12 +22,9 @@ async function RosPage({ searchParams }: PageProps<'/team/ros'>): Promise<ReactE
                     <RosStatus />
                 </Suspense>
             </PageHeader>
-            <RosFilterProvider>
-                <RosListControls />
-                <Suspense fallback={<RosOversiktSkeleton />}>
-                    <RosOversikt sort={sort} />
-                </Suspense>
-            </RosFilterProvider>
+            <Suspense fallback={<RosOversiktSkeleton />}>
+                <RosOversikt sort={sort} />
+            </Suspense>
         </PageBlock>
     )
 }

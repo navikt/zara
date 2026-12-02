@@ -1,33 +1,11 @@
 'use client'
 
 import { BodyShort } from '@navikt/ds-react'
-import React, { createContext, ReactElement, ReactNode, useContext, useState } from 'react'
+import React, { ReactElement, ReactNode, useState } from 'react'
 
 import { searchRos } from '#features/team/ros/ros-sorting'
 import { RosCard, type RosCardRisk } from '#features/team/ros/RosCard'
-
-type RosFilterState = {
-    search: string
-    setSearch: (search: string) => void
-    viktigFunnOnly: boolean
-    setViktigFunnOnly: (viktigFunnOnly: boolean) => void
-}
-
-const RosFilterContext = createContext<RosFilterState | null>(null)
-
-export function RosFilterProvider({ children }: { children: ReactNode }): ReactElement {
-    const [search, setSearch] = useState('')
-    const [viktigFunnOnly, setViktigFunnOnly] = useState(false)
-    return (
-        <RosFilterContext value={{ search, setSearch, viktigFunnOnly, setViktigFunnOnly }}>{children}</RosFilterContext>
-    )
-}
-
-export function useRosFilter(): RosFilterState {
-    const state = useContext(RosFilterContext)
-    if (state == null) throw new Error('useRosFilter must be used within a RosFilterProvider')
-    return state
-}
+import { RosListControls } from '#features/team/ros/RosListControls'
 
 export function RosFilterResults({
     items,
@@ -40,7 +18,8 @@ export function RosFilterResults({
         risks: RosCardRisk[]
     }[]
 }): ReactElement {
-    const { search, viktigFunnOnly } = useRosFilter()
+    const [search, setSearch] = useState('')
+    const [viktigFunnOnly, setViktigFunnOnly] = useState(false)
     const entries = items.map((item) => {
         const result = searchRos(
             search,
@@ -54,6 +33,12 @@ export function RosFilterResults({
 
     return (
         <>
+            <RosListControls
+                search={search}
+                onSearchChange={setSearch}
+                viktigFunnOnly={viktigFunnOnly}
+                onViktigFunnOnlyChange={setViktigFunnOnly}
+            />
             {!anyMatch && <BodyShort className="mt-8">Ingen ROS-analyser matcher filtrene</BodyShort>}
             <div className="flex flex-col gap-4 mt-8" hidden={!anyMatch}>
                 {entries.map(({ item, result, visible }) => (
