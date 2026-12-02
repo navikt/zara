@@ -65,3 +65,24 @@ export function sortRos(list: RosNode[], sort: RosSort): RosNode[] {
 export function matchesRosSearch(title: string, search: string): boolean {
     return title.toLowerCase().includes(search.trim().toLowerCase())
 }
+
+export function riskSearchText(risk: RiskNode): string {
+    return [String(risk.title), risk.kommentar ?? '', ...risk.tiltak.map((tiltak) => String(tiltak.title))].join('\n')
+}
+
+export type RosSearchResult = {
+    visible: boolean
+    matchedOnlyViaRisks: boolean
+    visibleRisks: boolean[]
+}
+
+export function searchRos(search: string, title: string, riskTexts: string[]): RosSearchResult {
+    const titleMatches = matchesRosSearch(title, search)
+    const riskMatches = riskTexts.map((text) => matchesRosSearch(text, search))
+    const anyRiskMatches = riskMatches.some(Boolean)
+    return {
+        visible: titleMatches || anyRiskMatches,
+        matchedOnlyViaRisks: !titleMatches && anyRiskMatches,
+        visibleRisks: titleMatches ? riskMatches.map(() => true) : riskMatches,
+    }
+}

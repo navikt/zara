@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { matchesRosSearch, sortRos } from '#features/team/ros/ros-sorting'
+import { matchesRosSearch, riskSearchText, searchRos, sortRos } from '#features/team/ros/ros-sorting'
 import type { RiskNode, RosNode } from '#services/ros/tryggnok-mapper'
 
 const NO_TAGS: RiskNode['tags'] = {
@@ -117,6 +117,61 @@ describe('sortRos', () => {
             'unscored',
         ])
         expect(input[0].risks.map((it) => it.id)[0]).toBe('ikke-relevant')
+    })
+})
+
+describe('riskSearchText', () => {
+    test('includes the title, kommentar and every tiltak title', () => {
+        const text = riskSearchText({
+            ...risk(1, 1),
+            title: 'Lekkasje',
+            kommentar: 'Vurdert i fjor',
+            tiltak: [
+                { title: 'Kryptering', status: null, sistEndret: null },
+                { title: 'Logging', status: null, sistEndret: null },
+            ],
+        })
+        expect(text).toContain('Lekkasje')
+        expect(text).toContain('Vurdert i fjor')
+        expect(text).toContain('Kryptering')
+        expect(text).toContain('Logging')
+    })
+})
+
+describe('searchRos', () => {
+    const riskTexts = ['Lekkasje\nKryptering', 'Tilgang\nVurdert i fjor']
+
+    test('shows everything for an empty search', () => {
+        expect(searchRos('', 'Backend', riskTexts)).toEqual({
+            visible: true,
+            matchedOnlyViaRisks: false,
+            visibleRisks: [true, true],
+        })
+    })
+
+    test('shows all risks when the analysis title matches', () => {
+        expect(searchRos('back', 'Backend', riskTexts)).toEqual({
+            visible: true,
+            matchedOnlyViaRisks: false,
+            visibleRisks: [true, true],
+        })
+    })
+
+    test('shows only matching risks when just risks match, including tiltak and kommentar text', () => {
+        expect(searchRos('KRYPTERING', 'Backend', riskTexts)).toEqual({
+            visible: true,
+            matchedOnlyViaRisks: true,
+            visibleRisks: [true, false],
+        })
+        expect(searchRos(' fjor ', 'Backend', riskTexts).visibleRisks).toEqual([false, true])
+    })
+
+    test('hides the analysis when nothing matches', () => {
+        expect(searchRos('zzz', 'Backend', riskTexts)).toEqual({
+            visible: false,
+            matchedOnlyViaRisks: false,
+            visibleRisks: [false, false],
+        })
     })
 })
 
