@@ -1,4 +1,4 @@
-import { createLoader, parseAsString, parseAsStringLiteral } from 'nuqs/server'
+import { createLoader, parseAsStringLiteral } from 'nuqs/server'
 
 import type { RosNode } from '#services/ros/tryggnok-mapper'
 
@@ -20,9 +20,7 @@ export const rosSortParser = parseAsStringLiteral(ROS_SORT_OPTIONS.map((option) 
     .withDefault(DEFAULT_SORT)
     .withOptions({ clearOnDefault: true, shallow: false })
 
-export const rosSearchParser = parseAsString.withDefault('').withOptions({ clearOnDefault: true, shallow: false })
-
-export const loadRosSearchParams = createLoader({ sort: rosSortParser, search: rosSearchParser })
+export const loadRosSearchParams = createLoader({ sort: rosSortParser })
 
 function compareDates(a: string | null, b: string | null, direction: 'asc' | 'desc'): number {
     if (a == null && b == null) return 0
@@ -64,8 +62,6 @@ export function sortRos(list: RosNode[], sort: RosSort): RosNode[] {
     return [...list].sort((a, b) => compareRos(a, b, sort) || compareRos(a, b, DEFAULT_SORT))
 }
 
-export function filterRos(list: RosNode[], search: string): RosNode[] {
-    const query = search.trim().toLowerCase()
-    if (query === '') return list
-    return list.filter((ros) => String(ros.title).toLowerCase().includes(query))
+export function matchesRosSearch(title: string, search: string): boolean {
+    return title.toLowerCase().includes(search.trim().toLowerCase())
 }

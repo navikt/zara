@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { filterRos, sortRos } from '#features/team/ros/ros-sorting'
+import { matchesRosSearch, sortRos } from '#features/team/ros/ros-sorting'
 import type { RiskNode, RosNode } from '#services/ros/tryggnok-mapper'
 
 const NO_TAGS: RiskNode['tags'] = {
@@ -95,19 +95,14 @@ describe('sortRos', () => {
     })
 })
 
-describe('filterRos', () => {
-    const list = [ros(1, { title: 'Sykmelding Frontend' }), ros(2, { title: 'Backend' }), ros(3, { title: 123 })]
-
+describe('matchesRosSearch', () => {
     test('matches case-insensitively on a trimmed substring', () => {
-        expect(ids(filterRos(list, '  FRONT '))).toEqual([1])
+        expect(matchesRosSearch('Sykmelding Frontend', '  FRONT ')).toBe(true)
+        expect(matchesRosSearch('Backend', 'front')).toBe(false)
     })
 
-    test('matches non-string titles through String()', () => {
-        expect(ids(filterRos(list, '12'))).toEqual([3])
-    })
-
-    test('returns everything for an empty or blank query', () => {
-        expect(filterRos(list, '')).toEqual(list)
-        expect(filterRos(list, '   ')).toEqual(list)
+    test('matches everything for an empty or blank search', () => {
+        expect(matchesRosSearch('Backend', '')).toBe(true)
+        expect(matchesRosSearch('Backend', '   ')).toBe(true)
     })
 })

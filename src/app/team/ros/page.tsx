@@ -8,13 +8,14 @@ import { loadRosSearchParams } from '#features/team/ros/ros-sorting'
 import { RosListControls } from '#features/team/ros/RosListControls'
 import { RosOversikt } from '#features/team/ros/RosOversikt'
 import { RosOversiktSkeleton } from '#features/team/ros/RosOversiktSkeleton'
+import { RosSearchProvider } from '#features/team/ros/RosSearch'
 import { RosStatus } from '#features/team/ros/RosStatus'
 import { bundledEnv } from '#lib/env'
 
 async function RosPage({ searchParams }: PageProps<'/team/ros'>): Promise<ReactElement> {
     if (bundledEnv.runtimeEnv === 'dev-gcp') notFound()
 
-    const { sort, search } = await loadRosSearchParams(searchParams)
+    const { sort } = await loadRosSearchParams(searchParams)
 
     return (
         <PageBlock as="main" width="2xl" gutters>
@@ -23,10 +24,12 @@ async function RosPage({ searchParams }: PageProps<'/team/ros'>): Promise<ReactE
                     <RosStatus />
                 </Suspense>
             </PageHeader>
-            <RosListControls />
-            <Suspense fallback={<RosOversiktSkeleton />}>
-                <RosOversikt sort={sort} search={search} />
-            </Suspense>
+            <RosSearchProvider>
+                <RosListControls />
+                <Suspense fallback={<RosOversiktSkeleton />}>
+                    <RosOversikt sort={sort} />
+                </Suspense>
+            </RosSearchProvider>
         </PageBlock>
     )
 }
