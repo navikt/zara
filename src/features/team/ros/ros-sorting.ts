@@ -1,6 +1,6 @@
 import { parseAsStringLiteral } from 'nuqs/server'
 
-import type { RosNode } from '#services/ros/tryggnok-mapper'
+import type { RiskNode, RosNode } from '#services/ros/tryggnok-mapper'
 
 export const ROS_SORT_OPTIONS = [
     { value: 'opprettet-desc', label: 'Opprettet, nyest først' },
@@ -28,13 +28,13 @@ function compareDates(a: string | null, b: string | null, direction: 'asc' | 'de
     return direction === 'asc' ? diff : -diff
 }
 
+function riskScore(risk: RiskNode): number {
+    if (risk.tags.ikkeRelevant || risk.sannsynlighet == null || risk.konsekvens == null) return 0
+    return risk.sannsynlighet.level * risk.konsekvens.level
+}
+
 function highestRiskScore(ros: RosNode): number {
-    let highest = 0
-    for (const risk of ros.risks) {
-        if (risk.tags.ikkeRelevant || risk.sannsynlighet == null || risk.konsekvens == null) continue
-        highest = Math.max(highest, risk.sannsynlighet.level * risk.konsekvens.level)
-    }
-    return highest
+    return Math.max(0, ...ros.risks.map(riskScore))
 }
 
 function compareRos(a: RosNode, b: RosNode, sort: RosSort): number {
@@ -57,7 +57,9 @@ function compareRos(a: RosNode, b: RosNode, sort: RosSort): number {
 }
 
 export function sortRos(list: RosNode[], sort: RosSort): RosNode[] {
-    return [...list].sort((a, b) => compareRos(a, b, sort) || compareRos(a, b, DEFAULT_SORT))
+    const sorted = [...list].sort((a, b) => compareRos(a, b, sort) || compareRos(a, b, DEFAULT_SORT))
+    if (sort !== 'hoyesteRisiko') return sorted
+    return sorted.map((ros) => ({ ...ros, risks: [...ros.risks].sort((a, b) => riskScore(b) - riskScore(a)) }))
 }
 
 export function matchesRosSearch(title: string, search: string): boolean {

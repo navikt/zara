@@ -93,6 +93,43 @@ describe('sortRos', () => {
         ]
         expect(ids(sortRos(byRisk, 'hoyesteRisiko'))).toEqual([4, 2, 1, 3, 5])
     })
+
+    test('orders risks by score within each analysis when sorting by highest risk', () => {
+        const input = [
+            ros(1, {
+                risks: [
+                    { ...risk(5, 5, true), id: 'ikke-relevant' },
+                    { ...risk(2, 2), id: 'low' },
+                    { ...risk(3, 4), id: 'tie-first' },
+                    { ...risk(null, 5), id: 'unscored' },
+                    { ...risk(4, 3), id: 'tie-second' },
+                    { ...risk(5, 4), id: 'high' },
+                ],
+            }),
+        ]
+        const [sorted] = sortRos(input, 'hoyesteRisiko')
+        expect(sorted.risks.map((it) => it.id)).toEqual([
+            'high',
+            'tie-first',
+            'tie-second',
+            'low',
+            'ikke-relevant',
+            'unscored',
+        ])
+        expect(input[0].risks.map((it) => it.id)[0]).toBe('ikke-relevant')
+    })
+
+    test('leaves risk order unchanged for other sorts', () => {
+        const input = [
+            ros(1, {
+                risks: [
+                    { ...risk(1, 1), id: 'low' },
+                    { ...risk(5, 5), id: 'high' },
+                ],
+            }),
+        ]
+        expect(sortRos(input, 'opprettet-desc')[0].risks.map((it) => it.id)).toEqual(['low', 'high'])
+    })
 })
 
 describe('matchesRosSearch', () => {
