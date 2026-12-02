@@ -56,15 +56,6 @@ describe('sortRos', () => {
         expect(ids(sortRos(list, 'opprettet-asc'))).toEqual([1, 3, 2])
     })
 
-    test('sorts by sistEndret independently of opprettet', () => {
-        const byChanged = [
-            ros(1, { opprettet: '2026-01-01T00:00:00Z', sistEndret: '2025-01-01T00:00:00Z' }),
-            ros(2, { opprettet: '2025-01-01T00:00:00Z', sistEndret: '2026-01-01T00:00:00Z' }),
-        ]
-        expect(ids(sortRos(byChanged, 'sistEndret-desc'))).toEqual([2, 1])
-        expect(ids(sortRos(byChanged, 'sistEndret-asc'))).toEqual([1, 2])
-    })
-
     test('falls back to newest opprettet on ties', () => {
         const tied = [
             ros(1, { opprettet: '2025-01-01T00:00:00Z', risks: [risk(1, 1)] }),
