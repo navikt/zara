@@ -1,14 +1,14 @@
 'use client'
 
-import { Search, Select } from '@navikt/ds-react'
+import { Search, Select, Switch } from '@navikt/ds-react'
 import { useQueryState } from 'nuqs'
 import React, { ReactElement } from 'react'
 
 import { ROS_SORT_OPTIONS, rosSortParser, type RosSort } from '#features/team/ros/ros-sorting'
-import { useRosSearch } from '#features/team/ros/RosSearch'
+import { useRosFilter } from '#features/team/ros/RosFilter'
 
 export function RosListControls(): ReactElement {
-    const [search, setSearch] = useRosSearch()
+    const { search, setSearch, viktigFunnOnly, setViktigFunnOnly } = useRosFilter()
     const [sort, setSort] = useQueryState('sort', rosSortParser)
 
     return (
@@ -33,6 +33,9 @@ export function RosListControls(): ReactElement {
                     </option>
                 ))}
             </Select>
+            <Switch size="small" checked={viktigFunnOnly} onChange={(e) => setViktigFunnOnly(e.target.checked)}>
+                Kun med viktige funn
+            </Switch>
         </div>
     )
 }

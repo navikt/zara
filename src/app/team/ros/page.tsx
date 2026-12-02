@@ -5,10 +5,10 @@ import React, { ReactElement, Suspense } from 'react'
 import { CringeCatIcon } from '#components/FakeIcons'
 import PageHeader from '#components/page/PageHeader'
 import { loadRosSearchParams } from '#features/team/ros/ros-sorting'
+import { RosFilterProvider } from '#features/team/ros/RosFilter'
 import { RosListControls } from '#features/team/ros/RosListControls'
 import { RosOversikt } from '#features/team/ros/RosOversikt'
 import { RosOversiktSkeleton } from '#features/team/ros/RosOversiktSkeleton'
-import { RosSearchProvider } from '#features/team/ros/RosSearch'
 import { RosStatus } from '#features/team/ros/RosStatus'
 import { bundledEnv } from '#lib/env'
 
@@ -24,12 +24,12 @@ async function RosPage({ searchParams }: PageProps<'/team/ros'>): Promise<ReactE
                     <RosStatus />
                 </Suspense>
             </PageHeader>
-            <RosSearchProvider>
+            <RosFilterProvider>
                 <RosListControls />
                 <Suspense fallback={<RosOversiktSkeleton />}>
                     <RosOversikt sort={sort} />
                 </Suspense>
-            </RosSearchProvider>
+            </RosFilterProvider>
         </PageBlock>
     )
 }

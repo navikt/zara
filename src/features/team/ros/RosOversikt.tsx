@@ -17,7 +17,7 @@ import { nb } from 'date-fns/locale'
 import React, { ReactElement } from 'react'
 
 import { sortRos, type RosSort } from '#features/team/ros/ros-sorting'
-import { RosSearchResults } from '#features/team/ros/RosSearch'
+import { RosFilterResults } from '#features/team/ros/RosFilter'
 import { validateUserSession } from '#services/auth/auth'
 import type { RiskNode, RiskTags, RosNode, TiltakStatus } from '#services/ros/tryggnok-mapper'
 import { getTryggnokRosResult } from '#services/ros/tryggnok-service'
@@ -68,10 +68,11 @@ export async function RosOversikt({ sort }: { sort: RosSort }): Promise<ReactEle
     const sorted = sortRos(result, sort)
 
     return (
-        <RosSearchResults
+        <RosFilterResults
             items={sorted.map((ros) => ({
                 key: ros.assessmentId,
                 title: String(ros.title),
+                hasViktigFunn: ros.risks.some((risk) => risk.tags.viktigFunn),
                 card: <RosAssessment ros={ros} />,
             }))}
         />
