@@ -4,7 +4,7 @@ import React, { ReactElement, Suspense } from 'react'
 
 import { CringeCatIcon } from '#components/FakeIcons'
 import PageHeader from '#components/page/PageHeader'
-import { loadRosSearchParams } from '#features/team/ros/ros-sorting'
+import { rosSortParser } from '#features/team/ros/ros-sorting'
 import { RosFilterProvider } from '#features/team/ros/RosFilter'
 import { RosListControls } from '#features/team/ros/RosListControls'
 import { RosOversikt } from '#features/team/ros/RosOversikt'
@@ -15,7 +15,7 @@ import { bundledEnv } from '#lib/env'
 async function RosPage({ searchParams }: PageProps<'/team/ros'>): Promise<ReactElement> {
     if (bundledEnv.runtimeEnv === 'dev-gcp') notFound()
 
-    const { sort } = await loadRosSearchParams(searchParams)
+    const sort = rosSortParser.parseServerSide((await searchParams).sort)
 
     return (
         <PageBlock as="main" width="2xl" gutters>

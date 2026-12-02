@@ -1,4 +1,4 @@
-import { createLoader, parseAsStringLiteral } from 'nuqs/server'
+import { parseAsStringLiteral } from 'nuqs/server'
 
 import type { RosNode } from '#services/ros/tryggnok-mapper'
 
@@ -19,8 +19,6 @@ const DEFAULT_SORT: RosSort = 'opprettet-desc'
 export const rosSortParser = parseAsStringLiteral(ROS_SORT_OPTIONS.map((option) => option.value))
     .withDefault(DEFAULT_SORT)
     .withOptions({ clearOnDefault: true, shallow: false })
-
-export const loadRosSearchParams = createLoader({ sort: rosSortParser })
 
 function compareDates(a: string | null, b: string | null, direction: 'asc' | 'desc'): number {
     if (a == null && b == null) return 0
