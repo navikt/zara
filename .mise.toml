@@ -1,2 +1,3 @@
 [tools]
 node = { version = "26", postinstall = "corepack enable" }
+yarn = "latest"

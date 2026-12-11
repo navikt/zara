@@ -1,6 +1,6 @@
 'use client'
 
-import { BodyShort } from '@navikt/ds-react'
+import { BodyShort, Button } from '@navikt/ds-react'
 import { ExpansionCard, ExpansionCardContent } from '@navikt/ds-react/ExpansionCard'
 import React, { ReactElement, ReactNode, useState } from 'react'
 
@@ -9,12 +9,14 @@ import type { RosSearchResult } from '#features/team/ros/ros-sorting'
 export type RosCardRisk = { key: string; searchText: string; node: ReactNode }
 
 export function RosCard({
+    assessmentId,
     title,
     header,
     risks,
     search,
     result,
 }: {
+    assessmentId: number
     title: string
     header: ReactNode
     risks: RosCardRisk[]
@@ -33,6 +35,17 @@ export function RosCard({
         <ExpansionCard size="small" aria-label={title} className="overflow-hidden" open={open} onToggle={setOpen}>
             {header}
             <ExpansionCardContent className="p-0">
+                <div className="px-5 py-4">
+                    <Button
+                        as="a"
+                        href={`/team/ros/export?assessmentId=${assessmentId}`}
+                        variant="secondary"
+                        size="small"
+                        aria-label={`Last ned JSON for ${title} (ROS ${assessmentId})`}
+                    >
+                        Last ned JSON
+                    </Button>
+                </div>
                 {risks.length === 0 ? (
                     <BodyShort className="italic px-5 py-4">Ingen risikoer</BodyShort>
                 ) : (

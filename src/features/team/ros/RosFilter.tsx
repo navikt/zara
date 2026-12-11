@@ -44,6 +44,7 @@ export function RosFilterResults({
                 {entries.map(({ item, result, visible }) => (
                     <div key={item.key} hidden={!visible}>
                         <RosCard
+                            assessmentId={item.key}
                             title={item.title}
                             header={item.header}
                             risks={item.risks}
