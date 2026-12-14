@@ -9,7 +9,8 @@ Production runs at <https://zara.ansatt.nav.no> and development at <https://zara
 
 ### Prerequisites
 
-- [mise](https://mise.jdx.dev), which installs Node 24 and Yarn
+- [mise](https://mise.jdx.dev), which installs Node 26 and the Yarn version from `packageManager` in
+  `package.json`
 - Docker
 - `NPM_AUTH_TOKEN` set to a GitHub token with `read:packages`, for the `@navikt` packages
 
