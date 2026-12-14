@@ -11,20 +11,20 @@ export async function GET(request: Request): Promise<NextResponse> {
         return NextResponse.json({ error: 'Ingen ROS-data er importert enda.' }, { status: 404 })
     }
 
-    const assessmentId = new URL(request.url).searchParams.get('assessmentId')
-    if (assessmentId == null) {
-        return NextResponse.json(result)
+    const assessmentIds = new Set(new URL(request.url).searchParams.getAll('assessmentId'))
+    if (assessmentIds.size === 0) {
+        return NextResponse.json({ error: 'Velg minst én risikovurdering.' }, { status: 400 })
     }
 
-    const assessment = result.find((ros) => String(ros.assessmentId) === assessmentId)
-    if (assessment == null) {
+    const assessments = result.filter((ros) => assessmentIds.has(String(ros.assessmentId)))
+    if (assessments.length !== assessmentIds.size) {
         return NextResponse.json({ error: 'Fant ikke risikovurderingen.' }, { status: 404 })
     }
 
-    return new NextResponse(JSON.stringify(assessment, null, 2), {
+    return new NextResponse(JSON.stringify(assessments, null, 2), {
         headers: {
             'Content-Type': 'application/json; charset=utf-8',
-            'Content-Disposition': `attachment; filename="risikovurdering-${assessment.assessmentId}.json"`,
+            'Content-Disposition': 'attachment; filename="risikovurderinger.json"',
             'Cache-Control': 'no-store',
         },
     })

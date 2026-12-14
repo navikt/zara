@@ -23,7 +23,7 @@ beforeEach(() => {
     vi.resetAllMocks()
 })
 
-test('downloads only the selected ROS assessment as readable JSON, with all nested risks and measures', async () => {
+test('downloads only the selected ROS assessment as a readable JSON array, with all nested risks and measures', async () => {
     const assessment: RosNode = {
         assessmentId: 1,
         title: 'Tilgangsstyring',
@@ -59,22 +59,32 @@ test('downloads only the selected ROS assessment as readable JSON, with all nest
 
     expect(response.status).toBe(200)
     expect(response.headers.get('Content-Type')).toBe('application/json; charset=utf-8')
-    expect(response.headers.get('Content-Disposition')).toBe('attachment; filename="risikovurdering-1.json"')
+    expect(response.headers.get('Content-Disposition')).toBe('attachment; filename="risikovurderinger.json"')
     expect(response.headers.get('Cache-Control')).toBe('no-store')
     const body = await response.text()
-    expect(body).toContain('\n  "assessmentId": 1')
-    expect(JSON.parse(body)).toEqual(assessment)
+    expect(body).toContain('\n    "assessmentId": 1')
+    expect(JSON.parse(body)).toEqual([assessment])
 })
 
-test('still serves JSON inline at the original export URL', async () => {
-    const snapshot = [otherAssessment, { ...otherAssessment, assessmentId: 4 }]
-    vi.mocked(getTryggnokRosResult).mockResolvedValue(snapshot)
+test('exports every selected assessment in one array and leaves the others out', async () => {
+    const fourth: RosNode = { ...otherAssessment, assessmentId: 4 }
+    const fifth: RosNode = { ...otherAssessment, assessmentId: 5 }
+    vi.mocked(getTryggnokRosResult).mockResolvedValue([otherAssessment, fourth, fifth])
+
+    const response = await GET(new Request(`${exportUrl}?assessmentId=4&assessmentId=3&assessmentId=4`))
+
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual([otherAssessment, fourth])
+})
+
+test('does not dump the whole snapshot when no assessment is selected', async () => {
+    vi.mocked(getTryggnokRosResult).mockResolvedValue([otherAssessment])
 
     const response = await GET(new Request(exportUrl))
 
-    expect(response.status).toBe(200)
+    expect(response.status).toBe(400)
     expect(response.headers.has('Content-Disposition')).toBe(false)
-    expect(await response.json()).toEqual(snapshot)
+    expect(await response.json()).toEqual({ error: 'Velg minst én risikovurdering.' })
 })
 
 test.each(['', '999', 'invalid'])('does not export data for an unrecognized assessment ID (%s)', async (id) => {
@@ -85,6 +95,15 @@ test.each(['', '999', 'invalid'])('does not export data for an unrecognized asse
     expect(response.status).toBe(404)
     expect(response.headers.has('Content-Disposition')).toBe(false)
     expect(await response.json()).toEqual({ error: 'Fant ikke risikovurderingen.' })
+})
+
+test('does not export anything when one of the selected assessment IDs is unknown', async () => {
+    vi.mocked(getTryggnokRosResult).mockResolvedValue([otherAssessment])
+
+    const response = await GET(new Request(`${exportUrl}?assessmentId=3&assessmentId=999`))
+
+    expect(response.status).toBe(404)
+    expect(response.headers.has('Content-Disposition')).toBe(false)
 })
 
 test('does not read the snapshot when access is denied', async () => {
