@@ -44,7 +44,8 @@ export function RosFilterResults({
         setSelected(next)
     }
 
-    const exportHref = `/team/ros/export?${[...selected].map((id) => `assessmentId=${id}`).join('&')}`
+    const selectedIds = items.map((item) => item.key).filter((id) => selected.has(id))
+    const exportHref = `/team/ros/export?${selectedIds.map((id) => `assessmentId=${id}`).join('&')}`
 
     return (
         <>
@@ -63,9 +64,9 @@ export function RosFilterResults({
                 >
                     Velg alle
                 </Checkbox>
-                {selected.size > 0 ? (
-                    <Button as="a" href={exportHref} target="_blank" variant="secondary" size="small">
-                        Eksporter valgte ({selected.size})
+                {selectedIds.length > 0 ? (
+                    <Button as="a" href={exportHref} variant="secondary" size="small">
+                        Eksporter valgte ({selectedIds.length})
                     </Button>
                 ) : (
                     <Button variant="secondary" size="small" disabled>
