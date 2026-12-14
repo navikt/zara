@@ -21,6 +21,7 @@ export function RosFilterResults({
     const [search, setSearch] = useState('')
     const [viktigFunnOnly, setViktigFunnOnly] = useState(false)
     const [selected, setSelected] = useState<ReadonlySet<number>>(new Set())
+    const [selecting, setSelecting] = useState(false)
     const entries = items.map((item) => {
         const result = searchRos(
             search,
@@ -44,6 +45,11 @@ export function RosFilterResults({
         setSelected(next)
     }
 
+    function stopSelecting(): void {
+        setSelecting(false)
+        setSelected(new Set())
+    }
+
     const selectedIds = items.map((item) => item.key).filter((id) => selected.has(id))
     const exportHref = `/team/ros/export?${selectedIds.map((id) => `assessmentId=${id}`).join('&')}`
 
@@ -57,20 +63,33 @@ export function RosFilterResults({
             />
             {!anyMatch && <BodyShort className="mt-8">Ingen ROS-analyser matcher filtrene</BodyShort>}
             <div className="flex items-center justify-between gap-4 mt-8" hidden={!anyMatch}>
-                <Checkbox
-                    checked={allVisibleSelected}
-                    indeterminate={selectedVisibleCount > 0 && !allVisibleSelected}
-                    onChange={(e) => toggle(visibleIds, e.target.checked)}
-                >
-                    Velg alle
-                </Checkbox>
-                {selectedIds.length > 0 ? (
-                    <Button as="a" href={exportHref} variant="secondary" size="small">
-                        Eksporter valgte ({selectedIds.length})
-                    </Button>
+                {selecting ? (
+                    <>
+                        <Checkbox
+                            checked={allVisibleSelected}
+                            indeterminate={selectedVisibleCount > 0 && !allVisibleSelected}
+                            onChange={(e) => toggle(visibleIds, e.target.checked)}
+                        >
+                            Velg alle
+                        </Checkbox>
+                        <div className="flex gap-2">
+                            <Button variant="tertiary" size="small" onClick={stopSelecting}>
+                                Avbryt
+                            </Button>
+                            {selectedIds.length > 0 ? (
+                                <Button as="a" href={exportHref} variant="secondary" size="small">
+                                    Eksporter valgte ({selectedIds.length})
+                                </Button>
+                            ) : (
+                                <Button variant="secondary" size="small" disabled>
+                                    Eksporter valgte
+                                </Button>
+                            )}
+                        </div>
+                    </>
                 ) : (
-                    <Button variant="secondary" size="small" disabled>
-                        Eksporter valgte
+                    <Button variant="tertiary" size="small" className="ml-auto" onClick={() => setSelecting(true)}>
+                        Velg for eksport
                     </Button>
                 )}
             </div>
@@ -78,13 +97,15 @@ export function RosFilterResults({
                 {entries.map(({ item, result, visible }) => (
                     <div key={item.key} hidden={!visible}>
                         <div className="flex items-start gap-2">
-                            <Checkbox
-                                hideLabel
-                                checked={selected.has(item.key)}
-                                onChange={(e) => toggle([item.key], e.target.checked)}
-                            >
-                                {`Velg ${item.title}`}
-                            </Checkbox>
+                            {selecting && (
+                                <Checkbox
+                                    hideLabel
+                                    checked={selected.has(item.key)}
+                                    onChange={(e) => toggle([item.key], e.target.checked)}
+                                >
+                                    {`Velg ${item.title}`}
+                                </Checkbox>
+                            )}
                             <div className="flex-1 min-w-0">
                                 <RosCard
                                     title={item.title}
