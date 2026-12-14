@@ -35,16 +35,9 @@ export function RosFilterResults({
     const selectedVisibleCount = visibleIds.filter((id) => selected.has(id)).length
     const allVisibleSelected = visibleIds.length > 0 && selectedVisibleCount === visibleIds.length
 
-    function toggle(id: number, checked: boolean): void {
+    function toggle(ids: number[], checked: boolean): void {
         const next = new Set(selected)
-        if (checked) next.add(id)
-        else next.delete(id)
-        setSelected(next)
-    }
-
-    function toggleAllVisible(checked: boolean): void {
-        const next = new Set(selected)
-        for (const id of visibleIds) {
+        for (const id of ids) {
             if (checked) next.add(id)
             else next.delete(id)
         }
@@ -66,7 +59,7 @@ export function RosFilterResults({
                 <Checkbox
                     checked={allVisibleSelected}
                     indeterminate={selectedVisibleCount > 0 && !allVisibleSelected}
-                    onChange={(e) => toggleAllVisible(e.target.checked)}
+                    onChange={(e) => toggle(visibleIds, e.target.checked)}
                 >
                     Velg alle
                 </Checkbox>
@@ -87,7 +80,7 @@ export function RosFilterResults({
                             <Checkbox
                                 hideLabel
                                 checked={selected.has(item.key)}
-                                onChange={(e) => toggle(item.key, e.target.checked)}
+                                onChange={(e) => toggle([item.key], e.target.checked)}
                             >
                                 {`Velg ${item.title}`}
                             </Checkbox>
