@@ -137,6 +137,11 @@ function buildOfficeBlocks(office: OfficeUser[], vakt: OfficeUser | null): unkno
                     text: { type: 'plain_text', text: 'Kan ikke i dag :zara:', emoji: true },
                     action_id: OfficeUpdatesActions.KommerIkke,
                 },
+                {
+                    type: 'button',
+                    text: { type: 'plain_text', text: 'Endre mine dager :calendar:', emoji: true },
+                    action_id: OfficeUpdatesActions.EndreUker,
+                },
             ],
         },
         {
@@ -150,7 +155,7 @@ function buildOfficeBlocks(office: OfficeUser[], vakt: OfficeUser | null): unkno
             type: 'section',
             text: {
                 type: 'mrkdwn',
-                text: `Endre andre dager?  <${ansattUrl}|Åpne Zara →>`,
+                text: `Vil du se hele kontorplanen?  <${ansattUrl}|Åpne Zara →>`,
             },
         },
     ]

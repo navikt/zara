@@ -16,6 +16,7 @@ export async function getUserByNavIdent(navIdent: string): Promise<OfficeUser | 
 export async function getUsersWeek(
     userId: string,
     week: number,
+    weekYear: number = getISOWeekYear(new Date()),
 ): Promise<Omit<DefaultWeekSchedule, 'isDefault'> | null> {
     const client = await pgClient()
     const result = await client.query<Omit<DefaultWeekSchedule, 'isDefault'>>(
@@ -24,8 +25,8 @@ export async function getUsersWeek(
          JOIN users u ON u.id = ws.user_id
          WHERE u.user_id = $1
            AND ws.week_number = $2
-           AND ws.week_year = EXTRACT(ISOYEAR FROM CURRENT_DATE)`,
-        [userId, week],
+           AND ws.week_year = $3`,
+        [userId, week, weekYear],
     )
 
     return result.rows[0] ?? null
@@ -40,8 +41,8 @@ export async function setAllDays(
     week: number,
     // Zero-indexed, 0 = monday, etc
     daysOn: number[],
+    weekYear: number = getISOWeekYear(new Date()),
 ): Promise<void> {
-    const weekYear = getISOWeekYear(new Date())
     const values: boolean[] = days.map((_, i) => daysOn.includes(i))
 
     const client = await pgClient()
