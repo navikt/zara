@@ -9,7 +9,7 @@ export const sykmeldingsrettService = {
         hpr: string,
     ): Promise<Sykmeldingsrett | ApiFetchErrors<'BEHANDLER_NOT_FOUND'>> => {
         if (bundledEnv.runtimeEnv === 'local') {
-            logger.warn('Running locally, returning mocked HPR data')
+            logger.warn('Running locally, returning mocked sykmeldingsrett')
             return { type: 'IKKE_SYKMELDINGSRETT', helsepersonellkategori: ['JO', 'OS'] }
         }
 
