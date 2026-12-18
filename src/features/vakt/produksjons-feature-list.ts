@@ -39,6 +39,13 @@ export const produksjonsFeatures = {
             description: 'Søk på HPR-nummer og se informasjon og helsepersonell i HPR-registeret og PDL.',
             auditlog: false,
         } satisfies VaktFeature,
+        sykmeldingsrett: {
+            Icon: HeadHeartIcon,
+            title: 'Sjekk sykmeldingsrett',
+            href: '/vakt/sykmeldingsrett',
+            description: 'Søk på HPR-nummer og se om behandler har sykmeldingsrett.',
+            auditlog: false,
+        } satisfies VaktFeature,
     },
     technical: {
         kafkaTopicOverview: {
