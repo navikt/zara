@@ -1261,15 +1261,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@slack/bolt@npm:^5.2.0":
-  version: 5.2.0
-  resolution: "@slack/bolt@npm:5.2.0"
+"@slack/bolt@npm:^5.2.1":
+  version: 5.2.1
+  resolution: "@slack/bolt@npm:5.2.1"
   dependencies:
     "@slack/logger": "npm:^5.0.0"
-    "@slack/oauth": "npm:^4.0.0"
+    "@slack/oauth": "npm:^4.0.2"
     "@slack/socket-mode": "npm:^3.2.0"
-    "@slack/types": "npm:^3.3.1"
-    "@slack/web-api": "npm:^8.6.0"
+    "@slack/types": "npm:^3.5.0"
+    "@slack/web-api": "npm:^8.9.0"
     express: "npm:^5.0.0"
     path-to-regexp: "npm:^8.1.0"
     raw-body: "npm:^3"
@@ -1277,7 +1277,7 @@ __metadata:
   peerDependencies:
     "@types/express": ^5.0.0
     undici: ^7.28.0 || ^8.0.0
-  checksum: 10c0/c229e2ddd7ec198978ed914bc9c3a315f8c04766b7e128479479cf6f1ac74de7d1ec7bb5716525153d9a9349fcc29b9b54672c241ede39786e114fc3ab3096b6
+  checksum: 10c0/5f9d8e608b8c76c4e1e264c5d8c75f5a77ba867dac930af7990c2856914b5dfa95afa8c8a244861e40bae8ee965d5f5592c58942f3cce38001d2d1acf377aeb6
   languageName: node
   linkType: hard
 
@@ -1290,16 +1290,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@slack/oauth@npm:^4.0.0":
-  version: 4.0.0
-  resolution: "@slack/oauth@npm:4.0.0"
+"@slack/oauth@npm:^4.0.2":
+  version: 4.0.3
+  resolution: "@slack/oauth@npm:4.0.3"
   dependencies:
     "@slack/logger": "npm:^5.0.0"
-    "@slack/web-api": "npm:^8.0.0"
+    "@slack/web-api": "npm:^8.10.0"
     "@types/jsonwebtoken": "npm:^9"
     "@types/node": "npm:>=20"
     jsonwebtoken: "npm:^9"
-  checksum: 10c0/346b55c0a3362d68e4a4a7e02610077a0cfab67889ecdcc574f5ccd9a13309ff0248fc415179fc84512ca98417d772be1cd5a0ec35b0f367c0e5bf373fbada35
+  checksum: 10c0/f52f3ff2a98a8ad03766a93d71214d81e584a8cb31b77aa0af1bce5db3bc1925f3678930eaf0e07ea40aca4eb6747618b4b596cd7968cea041695bee294e97e0
   languageName: node
   linkType: hard
 
@@ -1317,14 +1317,37 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@slack/types@npm:^3.3.1, @slack/types@npm:^3.4.0":
+"@slack/types@npm:^3.4.0":
   version: 3.4.0
   resolution: "@slack/types@npm:3.4.0"
   checksum: 10c0/a4c3d66d0248075a4085ad40502839360738c45abf012527d086349438728b0e148c34154e4c56e56cf3649f2c659239eb65d65fa5c23c2c0d27bfb669010016
   languageName: node
   linkType: hard
 
-"@slack/web-api@npm:^8.0.0, @slack/web-api@npm:^8.3.0, @slack/web-api@npm:^8.6.0":
+"@slack/types@npm:^3.5.0, @slack/types@npm:^3.6.0":
+  version: 3.6.0
+  resolution: "@slack/types@npm:3.6.0"
+  checksum: 10c0/214472b384d405696371e9f6d35c66e5d561b5ebee2303d2c270b63cf359abadb1fb508dba93c9477d21c34414c59a42438cdcc18a83520ecdd2f49c85772e18
+  languageName: node
+  linkType: hard
+
+"@slack/web-api@npm:^8.10.0, @slack/web-api@npm:^8.9.0":
+  version: 8.10.0
+  resolution: "@slack/web-api@npm:8.10.0"
+  dependencies:
+    "@slack/logger": "npm:^5.0.0"
+    "@slack/types": "npm:^3.6.0"
+    "@types/node": "npm:>=20"
+    "@types/retry": "npm:0.12.5"
+    eventemitter3: "npm:^5.0.1"
+    p-queue: "npm:^6.6.2"
+    p-retry: "npm:^4.6.2"
+    retry: "npm:^0.13.1"
+  checksum: 10c0/aa8ab58b8ea1fbd60ff3069b8923a192302c9328b57c0d332c015a617465f989a8b0ce6642f7558110b5cb21dedc897934caee6d60d00d26efc4a4f62fb9569d
+  languageName: node
+  linkType: hard
+
+"@slack/web-api@npm:^8.3.0":
   version: 8.8.0
   resolution: "@slack/web-api@npm:8.8.0"
   dependencies:
@@ -4672,7 +4695,7 @@ __metadata:
     "@navikt/tsm-oxfmt": "npm:^0.0.11"
     "@opentelemetry/api": "npm:^1.10.0"
     "@opentelemetry/core": "npm:^2.12.0"
-    "@slack/bolt": "npm:^5.2.0"
+    "@slack/bolt": "npm:^5.2.1"
     "@tailwindcss/postcss": "npm:^4.3.5"
     "@types/node": "npm:^26.6.12"
     "@types/pg": "npm:^8.23.1"
